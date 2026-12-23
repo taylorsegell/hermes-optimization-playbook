@@ -1,0 +1,61 @@
+import path from "path";
+import { fileURLToPath } from "url";
+import { createMDX } from "fumadocs-mdx/next";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const withMDX = createMDX();
+
+const cspHeader =
+  process.env.NODE_ENV === "production"
+    ? [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' https: blob: data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "worker-src 'self' blob:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+        "upgrade-insecure-requests",
+      ].join("; ")
+    : "";
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  allowedDevOrigins: ["127.0.0.1"],
+  experimental: {
+    scrollRestoration: true,
+    optimizePackageImports: ["lucide-react", "fumadocs-ui"],
+  },
+  productionBrowserSourceMaps: false,
+  turbopack: {
+    // The site lives in a subfolder of the playbook; pin the root here so a
+    // lockfile higher up the tree is never picked instead.
+    root: __dirname,
+  },
+  headers() {
+    const headers = [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "x-frame-options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+    if (cspHeader) {
+      headers.push({
+        source: "/:path((?!api).*)*",
+        headers: [{ key: "Content-Security-Policy", value: cspHeader }],
+      });
+    }
+    return headers;
+  },
+};
+
+export default withMDX(nextConfig);

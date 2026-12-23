@@ -1,0 +1,30 @@
+/* Arkitect token names mapped to this site's variables, after arkitect-ui
+   system/styles.css. Put `scope` on the element that wraps the components. */
+.scope {
+  --arkitect-surface: var(--surface-table);
+  --arkitect-surface-hover: color-mix(in srgb, var(--surface-table), var(--text-primary) 7%);
+  --arkitect-field-muted: var(--surface-table-head);
+  --arkitect-raised: var(--surface-table);
+
+  --arkitect-text: var(--text-primary);
+  --arkitect-text-muted: var(--text-secondary);
+  --arkitect-text-soft: var(--text-tertiary);
+
+  --arkitect-card-edge: var(--line-frame);
+  --arkitect-border-muted: var(--line-table-divider);
+  --arkitect-border-strong: var(--line-control);
+  --arkitect-accent-text: var(--accent-ink);
+  --arkitect-accent: var(--accent-brand);
+
+  --arkitect-radius-badge: 2px;
+  --arkitect-radius-item: 2px;
+  --arkitect-radius-panel: 4px;
+  --arkitect-radius-card: 4px;
+
+  --arkitect-shadow-small: inset 0 1px white, 0 1px 2px rgb(0 0 0 / 18%);
+}
+
+:global(.dark) .scope {
+  --arkitect-raised: var(--surface-1);
+  --arkitect-shadow-small: inset 0 1px rgb(255 255 255 / 21%), 0 1px 2px rgb(0 0 0 / 80%);
+}

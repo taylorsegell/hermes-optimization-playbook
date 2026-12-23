@@ -1,0 +1,49 @@
+/* Scroll-led opens are slower than a click, and the closing answer hands its
+   height to the opening one over the same curve so the stack never dips. */
+.driven :global([data-slot="accordion-content"])[data-state="open"],
+.driven :global([data-slot="accordion-content"])[data-state="closed"] {
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Chapters arrive in reading order. */
+.step {
+  animation: step-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 55ms + 80ms);
+}
+.driven .step {
+  animation-duration: 560ms;
+  animation-delay: calc(var(--i) * 70ms + 160ms);
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    animation: none;
+  }
+}
+
+/* Hand-operated: the script holds the tapped row in place, so the browser
+   must not also re-anchor the scroll. */
+.stack {
+  overflow-anchor: none;
+}
+
+/* Large screens: the block pins under the nav and the track below it is the
+   scroll each answer is given. Must match PINNED in ReadingPaths.tsx. */
+@media (min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .pin {
+    position: sticky;
+    top: calc(var(--lf-nav-primary-height, 60px) + 32px - var(--shift, 0px));
+    transition: top 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .run {
+    height: calc(var(--answers, 4) * 60vh);
+  }
+}

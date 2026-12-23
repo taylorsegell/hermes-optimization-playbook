@@ -1,0 +1,2 @@
+# Shell scripts must ship with LF line endings; a CRLF script is broken bash.
+*.sh text eol=lf
