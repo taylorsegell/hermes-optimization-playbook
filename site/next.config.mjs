@@ -24,8 +24,29 @@ const cspHeader =
       ].join("; ")
     : "";
 
+// First-party proxy for PostHog, so tracking needs no CSP exception.
+const posthogRegion = process.env.NEXT_PUBLIC_POSTHOG_REGION === "eu" ? "eu" : "us";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // PostHog API paths end with a slash; without this each event costs a 308.
+  skipTrailingSlashRedirect: true,
+  rewrites() {
+    return [
+      {
+        source: "/ingest/static/:path*",
+        destination: `https://${posthogRegion}-assets.i.posthog.com/static/:path*`,
+      },
+      {
+        source: "/ingest/array/:path*",
+        destination: `https://${posthogRegion}-assets.i.posthog.com/array/:path*`,
+      },
+      {
+        source: "/ingest/:path*",
+        destination: `https://${posthogRegion}.i.posthog.com/:path*`,
+      },
+    ];
+  },
   allowedDevOrigins: ["127.0.0.1"],
   experimental: {
     scrollRestoration: true,
