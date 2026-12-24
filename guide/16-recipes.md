@@ -213,4 +213,4 @@ Optionally, `agent.verify_on_stop: true` refuses a final answer on any turn that
 - In this guide: [11 · Automation](./11-automation.md) · [12 · Delegation & Multi-Agent](./12-multi-agent.md) · [13 · Security](./13-security.md)
 
 ---
-[← Previous: 15 · Troubleshooting](./15-troubleshooting.md) · [Guide index](../README.md#the-guide) · [Next: Cheat Sheet →](./cheatsheet.md)
+[← Previous: 15 · Troubleshooting](./15-troubleshooting.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: Cheat Sheet →](./cheatsheet.md)

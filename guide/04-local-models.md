@@ -379,4 +379,4 @@ The fourth command is the real test. `tool-ok` in the reply means a tool call ma
 - In this guide: [03 · Models & Providers](./03-models.md) · [05 · The Token Budget](./05-token-budget.md) · [15 · Troubleshooting](./15-troubleshooting.md)
 
 ---
-[← Previous: 03 · Models & Providers](./03-models.md) · [Guide index](../README.md#the-guide) · [Next: 05 · Cost & Speed →](./05-token-budget.md)
+[← Previous: 03 · Models & Providers](./03-models.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 05 · Cost & Speed →](./05-token-budget.md)

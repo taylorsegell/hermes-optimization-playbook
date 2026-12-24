@@ -337,4 +337,4 @@ In a session, `/context all` lists every skill's index cost next to its `SKILL.m
 - In this guide: [05 · The background review](./05-token-budget.md#the-background-review) · [06 · Personality & Context Files](./06-personality-and-context.md) · [07 · Memory](./07-memory.md) · [11 · Automation](./11-automation.md) · [13 · Security](./13-security.md)
 
 ---
-[← Previous: 07 · Memory](./07-memory.md) · [Guide index](../README.md#the-guide) · [Next: 09 · Tools, MCP & Plugins →](./09-tools-mcp-plugins.md)
+[← Previous: 07 · Memory](./07-memory.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 09 · Tools, MCP & Plugins →](./09-tools-mcp-plugins.md)

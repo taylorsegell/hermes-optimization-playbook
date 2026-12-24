@@ -204,4 +204,4 @@ hermes status       # your provider shows as configured
 - Next: [03 · Models & Providers](./03-models.md)
 
 ---
-[← Previous: 01 · How Hermes Works](./01-how-hermes-works.md) · [Guide index](../README.md#the-guide) · [Next: 03 · Models & Providers →](./03-models.md)
+[← Previous: 01 · How Hermes Works](./01-how-hermes-works.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 03 · Models & Providers →](./03-models.md)

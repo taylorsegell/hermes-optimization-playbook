@@ -350,4 +350,4 @@ More symptom-by-symptom fixes live in [chapter 15](./15-troubleshooting.md#model
 - In this guide: [04 · Local Models](./04-local-models.md) · [05 · The Token Budget](./05-token-budget.md) · [11 · Automation](./11-automation.md) (per-job cron models) · [12 · Delegation & Multi-Agent](./12-multi-agent.md) (subagent models)
 
 ---
-[← Previous: 02 · Install & First Run](./02-install.md) · [Guide index](../README.md#the-guide) · [Next: 04 · Local Models →](./04-local-models.md)
+[← Previous: 02 · Install & First Run](./02-install.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 04 · Local Models →](./04-local-models.md)

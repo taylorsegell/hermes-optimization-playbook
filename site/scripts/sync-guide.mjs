@@ -184,7 +184,7 @@ function parseChapter(file) {
 
   // The trailing "Previous · Guide index · Next" line and its rule duplicate
   // the site's own pager.
-  body = body.replace(/\n+[^\n]*\(\.\.\/README\.md#the-guide\)[^\n]*\s*$/, "\n");
+  body = body.replace(/\n+[^\n]*\(\.\.\/README\.md#the-rest-of-the-guide\)[^\n]*\s*$/, "\n");
   body = body.replace(/\n+---\s*$/, "\n");
 
   return {

@@ -444,4 +444,4 @@ Then pull the plug on purpose: `systemctl --user kill -s KILL hermes-gateway` (s
 - In this guide: [02 · Install](./02-install.md) · [10 · Messaging](./10-messaging.md) · [13 · Security](./13-security.md) · [15 · Troubleshooting](./15-troubleshooting.md)
 
 ---
-[← Previous: 13 · Security](./13-security.md) · [Guide index](../README.md#the-guide) · [Next: 15 · Troubleshooting →](./15-troubleshooting.md)
+[← Previous: 13 · Security](./13-security.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 15 · Troubleshooting →](./15-troubleshooting.md)

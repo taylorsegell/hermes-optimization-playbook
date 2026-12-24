@@ -436,4 +436,4 @@ In a chat, `/whoami` shows a non-admin user only the commands you allowed.
 - In this guide: [06 · Context files](./06-personality-and-context.md) · [08 · Skills](./08-skills.md) · [10 · Messaging](./10-messaging.md) · [14 · Running 24/7](./14-production.md)
 
 ---
-[← Previous: 12 · Delegation & Multi-Agent](./12-multi-agent.md) · [Guide index](../README.md#the-guide) · [Next: 14 · Running 24/7 →](./14-production.md)
+[← Previous: 12 · Delegation & Multi-Agent](./12-multi-agent.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 14 · Running 24/7 →](./14-production.md)

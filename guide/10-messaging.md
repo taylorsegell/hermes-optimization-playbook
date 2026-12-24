@@ -410,4 +410,4 @@ In chat: `/whoami` shows your access tier, `/status` the session and model, and 
 - In this guide: [09 · Tools, MCP & Plugins](./09-tools-mcp-plugins.md) · [13 · Security](./13-security.md) · [14 · Running 24/7](./14-production.md) · [15 · Troubleshooting](./15-troubleshooting.md#messaging-gateway) · [16 · Recipes](./16-recipes.md#5-a-team-telegram-assistant)
 
 ---
-[← Previous: 09 · Tools, MCP & Plugins](./09-tools-mcp-plugins.md) · [Guide index](../README.md#the-guide) · [Next: 11 · Automation →](./11-automation.md)
+[← Previous: 09 · Tools, MCP & Plugins](./09-tools-mcp-plugins.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 11 · Automation →](./11-automation.md)

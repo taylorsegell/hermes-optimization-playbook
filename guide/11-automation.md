@@ -487,4 +487,4 @@ Then fire each new job once on purpose: `hermes cron run <job>` for cron, and `h
 - In this guide: [05 · The Token Budget](./05-token-budget.md) · [12 · Delegation & Multi-Agent](./12-multi-agent.md) · [13 · Security](./13-security.md) · [14 · Running 24/7](./14-production.md) · [16 · Recipes](./16-recipes.md)
 
 ---
-[← Previous: 10 · Messaging](./10-messaging.md) · [Guide index](../README.md#the-guide) · [Next: 12 · Delegation & Multi-Agent →](./12-multi-agent.md)
+[← Previous: 10 · Messaging](./10-messaging.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 12 · Delegation & Multi-Agent →](./12-multi-agent.md)

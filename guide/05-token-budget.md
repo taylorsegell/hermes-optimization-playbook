@@ -365,4 +365,4 @@ In a session, `/context` should show the tool-definition category shrinking, and
 - In this guide: [03 · Models](./03-models.md) · [04 · Local Models](./04-local-models.md) · [06 · Personality & Context Files](./06-personality-and-context.md)
 
 ---
-[← Previous: 04 · Local Models](./04-local-models.md) · [Guide index](../README.md#the-guide) · [Next: 06 · Personality & Context Files →](./06-personality-and-context.md)
+[← Previous: 04 · Local Models](./04-local-models.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 06 · Personality & Context Files →](./06-personality-and-context.md)

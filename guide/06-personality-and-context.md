@@ -227,4 +227,4 @@ In a session, `/context` shows the context files and their token cost. `/persona
 - In this guide: [05 · The Token Budget](./05-token-budget.md) · [07 · Memory](./07-memory.md) · [08 · Skills](./08-skills.md)
 
 ---
-[← Previous: 05 · Cost & Speed](./05-token-budget.md) · [Guide index](../README.md#the-guide) · [Next: 07 · Memory →](./07-memory.md)
+[← Previous: 05 · Cost & Speed](./05-token-budget.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 07 · Memory →](./07-memory.md)

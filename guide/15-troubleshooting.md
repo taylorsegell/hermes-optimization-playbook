@@ -180,4 +180,4 @@ These are real, reported, and **unresolved** at v0.21.4. The guide won't pretend
 - In this guide: [05 · Cost & Speed](./05-token-budget.md) · [13 · Security](./13-security.md) · [14 · Running 24/7](./14-production.md)
 
 ---
-[← Previous: 14 · Running 24/7](./14-production.md) · [Guide index](../README.md#the-guide) · [Next: 16 · Recipes →](./16-recipes.md)
+[← Previous: 14 · Running 24/7](./14-production.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 16 · Recipes →](./16-recipes.md)

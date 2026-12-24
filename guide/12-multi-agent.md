@@ -367,4 +367,4 @@ In a session, run `/agents` during a fan-out. Each child should show climbing AP
 - In this guide: [05 · The Token Budget](./05-token-budget.md) · [11 · Automation](./11-automation.md) · [13 · Security](./13-security.md) · [16 · Recipes](./16-recipes.md#6-coding-sessions-that-cant-wreck-your-repo)
 
 ---
-[← Previous: 11 · Automation](./11-automation.md) · [Guide index](../README.md#the-guide) · [Next: 13 · Security →](./13-security.md)
+[← Previous: 11 · Automation](./11-automation.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 13 · Security →](./13-security.md)

@@ -134,4 +134,4 @@
 | `%LOCALAPPDATA%\hermes\` | All of the above on native Windows |
 
 ---
-[← Previous: 16 · Recipes](./16-recipes.md) · [Guide index](../README.md#the-guide)
+[← Previous: 16 · Recipes](./16-recipes.md) · [Guide index](../README.md#the-rest-of-the-guide)

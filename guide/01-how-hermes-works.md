@@ -184,4 +184,4 @@ If `hermes config path` doesn't print the file you've been editing, you're in a 
 - Next in this guide: [02 · Install & First Run](./02-install.md)
 
 ---
-[← Guide index](../README.md#the-guide) · [Next: 02 · Install & First Run →](./02-install.md)
+[← Guide index](../README.md#the-rest-of-the-guide) · [Next: 02 · Install & First Run →](./02-install.md)

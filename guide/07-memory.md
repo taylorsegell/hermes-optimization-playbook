@@ -330,4 +330,4 @@ Good looks like this: every entry is a fact you'd still want in six months, both
 - In this guide: [01 · The learning loop](./01-how-hermes-works.md#the-learning-loop) · [05 · The background review](./05-token-budget.md#the-background-review) · [06 · Personality & Context Files](./06-personality-and-context.md) · [08 · Skills](./08-skills.md)
 
 ---
-[← Previous: 06 · Personality & Context Files](./06-personality-and-context.md) · [Guide index](../README.md#the-guide) · [Next: 08 · Skills →](./08-skills.md)
+[← Previous: 06 · Personality & Context Files](./06-personality-and-context.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 08 · Skills →](./08-skills.md)

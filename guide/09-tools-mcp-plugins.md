@@ -344,4 +344,4 @@ In a session, `/context` shows the tool-definition tokens you're paying for and 
 - In this guide: [05 · The Token Budget](./05-token-budget.md) · [10 · Messaging](./10-messaging.md) · [13 · Security](./13-security.md)
 
 ---
-[← Previous: 08 · Skills](./08-skills.md) · [Guide index](../README.md#the-guide) · [Next: 10 · Messaging: Chat From Anywhere →](./10-messaging.md)
+[← Previous: 08 · Skills](./08-skills.md) · [Guide index](../README.md#the-rest-of-the-guide) · [Next: 10 · Messaging: Chat From Anywhere →](./10-messaging.md)
