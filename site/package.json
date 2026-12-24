@@ -7,7 +7,7 @@
     "predev": "node scripts/sync-guide.mjs",
     "dev": "next dev -p 3333 -H 127.0.0.1",
     "prebuild": "node scripts/sync-guide.mjs",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start -p 3333",
     "typecheck": "tsc --noEmit",
     "format": "prettier --experimental-cli --write .",
