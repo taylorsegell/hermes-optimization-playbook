@@ -66,12 +66,47 @@ function frontmatter(fields) {
 }
 
 /**
+ * Whether git can see the whole history. Deploy hosts often clone only the
+ * latest commit, where every path would report that commit's date. The missing
+ * history is fetched once; if that fails, dates are left out rather than wrong.
+ */
+let historyState;
+function fullHistory() {
+  if (historyState !== undefined) return historyState;
+  const git = (args, options) =>
+    execFileSync("git", args, {
+      cwd: PLAYBOOK,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+      ...options,
+    }).trim();
+  const shallow = () => git(["rev-parse", "--is-shallow-repository"]) === "true";
+  try {
+    if (shallow()) {
+      try {
+        git(["fetch", "--unshallow", "--quiet"], { timeout: 120_000 });
+      } catch {
+        // Reported below when the checkout is still shallow.
+      }
+    }
+    historyState = !shallow();
+    if (!historyState) {
+      warnings.push("shallow git checkout and the history could not be fetched; page dates are left out");
+    }
+  } catch {
+    historyState = false; // not a git checkout
+  }
+  return historyState;
+}
+
+/**
  * ISO date of the last commit that touched any of the playbook paths, for the
  * page's "last updated" line, structured data and sitemap. Undefined outside a
  * git checkout or for paths with no commit yet, so the date is left out rather
  * than guessed.
  */
 function gitDate(...paths) {
+  if (!fullHistory()) return undefined;
   try {
     const out = execFileSync("git", ["log", "-1", "--format=%cI", "--", ...paths], {
       cwd: PLAYBOOK,

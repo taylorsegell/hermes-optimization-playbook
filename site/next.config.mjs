@@ -61,6 +61,17 @@ const nextConfig = {
     }
     return headers;
   },
+  redirects() {
+    // One canonical host: www serves nothing itself.
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.hermesoptimizer.com" }],
+        destination: "https://hermesoptimizer.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default withMDX(nextConfig);
