@@ -249,7 +249,7 @@ export function ReadingPaths({ heading }: { heading?: ReactNode }) {
                         href={step.href}
                         className={cn(
                           arkitectMenuItem,
-                          "grid grid-cols-[1.75rem_minmax(0,1fr)_auto] gap-x-3 py-3 focus-visible:-outline-offset-2! sm:gap-x-4",
+                          "grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[1.75rem_minmax(0,1fr)_auto] py-3 focus-visible:-outline-offset-2! sm:gap-x-4",
                         )}
                       >
                         <span className="font-mono text-xs leading-[1.375rem] text-[color:var(--arkitect-text-muted)]">
@@ -266,7 +266,7 @@ export function ReadingPaths({ heading }: { heading?: ReactNode }) {
                           )}
                         </div>
                         {step.chapter && (
-                          <ArkitectBadge className="mt-0.5 self-start">
+                          <ArkitectBadge className="mt-0.5 self-start max-sm:col-start-2 max-sm:row-start-2 max-sm:mt-2 max-sm:justify-self-start">
                             {step.chapter.minutes} min
                           </ArkitectBadge>
                         )}
@@ -283,7 +283,7 @@ export function ReadingPaths({ heading }: { heading?: ReactNode }) {
                         href={section.href}
                         className={cn(
                           arkitectMenuItem,
-                          "grid grid-cols-[1.75rem_minmax(0,1fr)_auto] gap-x-3 py-2.5 focus-visible:-outline-offset-2! sm:gap-x-4",
+                          "grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[1.75rem_minmax(0,1fr)_auto] py-2.5 focus-visible:-outline-offset-2! sm:gap-x-4",
                         )}
                       >
                         <span aria-hidden />
@@ -297,7 +297,7 @@ export function ReadingPaths({ heading }: { heading?: ReactNode }) {
                             </ArkitectCardDescription>
                           )}
                         </div>
-                        <ArkitectBadge className="mt-0.5 self-start">
+                        <ArkitectBadge className="mt-0.5 self-start max-sm:col-start-2 max-sm:row-start-2 max-sm:mt-2 max-sm:justify-self-start">
                           {section.count} {section.count === 1 ? "fix" : "fixes"}
                         </ArkitectBadge>
                       </Link>

@@ -115,7 +115,7 @@ export default function HomePage() {
   const prefix = budget.systemPrompt + budget.toolSchemas;
   const stats = [
     [String(chapters.length), "chapters"],
-    [`~${hours} h`, "to read it all"],
+    [`~${hours}h`, "to read it all"],
     [String(guideData.templates.length), "config templates"],
     [String(guideData.skills.length), "skills"],
   ];
@@ -190,10 +190,10 @@ export default function HomePage() {
               right={stats.slice(2).map(([value, label]) => ({ value, label }))}
             />
           </div>
-          <dl className="mx-4 mb-8 grid grid-cols-2 gap-px border border-[var(--line-frame)] bg-[var(--line-table-divider)] md:sr-only">
+          <dl className="grid grid-cols-2 gap-px border-t border-[var(--line-frame)] bg-[var(--line-table-divider)] md:sr-only">
             {stats.map(([value, label]) => (
-              <div key={label} className="flex flex-col gap-1 bg-[var(--surface-table)] px-4 py-3">
-                <dd className="font-mono text-2xl text-text-primary">{value}</dd>
+              <div key={label} className="flex flex-col gap-0.5 bg-[var(--surface-table)] px-4 py-3.5">
+                <dd className="font-mono text-2xl tracking-tighter text-text-primary">{value}</dd>
                 <dt className="text-sm text-text-tertiary">{label}</dt>
               </div>
             ))}
@@ -252,7 +252,7 @@ export default function HomePage() {
                     <li key={chapter.href}>
                       <Link
                         href={chapter.href}
-                        className="group flex items-baseline gap-3 py-1.5 text-sm text-text-secondary transition-colors hover:text-text-primary"
+                        className="group flex items-baseline gap-3 py-1.5 pointer-coarse:py-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
                       >
                         <span className="w-5 font-mono text-xs text-text-tertiary">
                           {chapter.number}
@@ -276,7 +276,7 @@ export default function HomePage() {
                   <li key={skill.href}>
                     <Link
                       href={skill.href}
-                      className="flex flex-col py-1.5 text-sm text-text-secondary transition-colors hover:text-text-primary"
+                      className="flex flex-col py-1.5 pointer-coarse:py-2.5 text-sm text-text-secondary transition-colors hover:text-text-primary"
                     >
                       <span className="font-mono text-xs text-text-primary">
                         {skill.name}

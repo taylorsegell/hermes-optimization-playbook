@@ -6,7 +6,7 @@ export function Footer({ className }: { className?: string }) {
   return (
     <footer
       className={cn(
-        "border-t border-line-structure px-4 py-6 text-sm text-text-tertiary",
+        "border-t border-line-structure px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-sm text-text-tertiary pointer-coarse:leading-7",
         className,
       )}
     >

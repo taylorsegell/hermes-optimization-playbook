@@ -16,7 +16,9 @@ const contentStyle = cn(
 export function NavbarDocs({ skipTo = "#nd-page" }: { skipTo?: string }) {
   return (
     <header
-      className="sticky z-50 isolate h-[var(--lf-nav-primary-height)] bg-surface-1"
+      // The bar's fill carries on above it: iOS Safari draws the page under
+      // the status bar, and scrolled text would otherwise show through there.
+      className="sticky z-50 isolate h-[var(--lf-nav-primary-height)] bg-surface-1 before:absolute before:inset-x-0 before:bottom-full before:h-32 before:bg-surface-1"
       style={{ top: "var(--fd-banner-height, 0px)" }}
     >
       <a href={skipTo} className="skip-link">
