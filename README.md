@@ -1,7 +1,7 @@
 # The Hermes Optimization Playbook
 
 <p align="center">
-  <img src="./assets/hermes-optimizer-card.png" alt="Hermes Optimization Guide" width="820">
+  <img src="./assets/hermes-optimizer-card.png" alt="The Hermes Optimization Playbook" width="820">
 </p>
 
 **Run [Hermes Agent](https://github.com/NousResearch/hermes-agent) so it stays cheap, fast, and actually improves the longer you use it.**

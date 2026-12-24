@@ -51,6 +51,9 @@ const pageFrontmatterSchema = sidebarFrontmatterSchema.extend({
   eyebrow: z.string().nullish(),
   // Minutes, estimated from the word count.
   readingTime: z.number().nullish(),
+  // Last commit date of the page's playbook source. The last-modified plugin
+  // cannot see it, because content/ is generated and not tracked.
+  updated: yamlDateField,
 });
 
 export const docs = defineDocs({

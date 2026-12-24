@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Footer, NavbarDocs } from "@/components/layout";
@@ -9,6 +10,53 @@ import { TopTen } from "@/components/interactive/TopTen";
 import { TemplateViewer } from "@/components/interactive/TemplateViewer";
 import { TokenBudgetCalculator } from "@/components/interactive/TokenBudgetCalculator";
 import { chapters, guideData } from "@/lib/guide-data";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  AUTHOR,
+  OG_IMAGE,
+  REPO_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    images: [OG_IMAGE],
+  },
+};
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      alternateName: guideData.title,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#publisher` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#publisher`,
+      name: AUTHOR.name,
+      url: SITE_URL,
+      sameAs: [AUTHOR.url, REPO_URL],
+    },
+  ],
+};
 
 function SectionHeading({
   id,
@@ -109,6 +157,7 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-surface-bg">
+      <JsonLd data={homeJsonLd} />
       <NavbarDocs skipTo="#content" />
       <main id="content" className="flex-1">
         {/* Fills the first screen below the nav, so the next section only appears on scroll. */}

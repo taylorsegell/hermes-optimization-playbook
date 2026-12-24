@@ -21,6 +21,7 @@
 // paths, templates, measured token numbers) for the landing page and the
 // interactive components.
 
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -62,6 +63,25 @@ function frontmatter(fields) {
     .filter(([, value]) => value !== undefined && value !== null)
     .map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
   return `---\n${lines.join("\n")}\n---\n\n`;
+}
+
+/**
+ * ISO date of the last commit that touched any of the playbook paths, for the
+ * page's "last updated" line, structured data and sitemap. Undefined outside a
+ * git checkout or for paths with no commit yet, so the date is left out rather
+ * than guessed.
+ */
+function gitDate(...paths) {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cI", "--", ...paths], {
+      cwd: PLAYBOOK,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return out || undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 const meta = (rel, data) => write(rel, JSON.stringify(data, null, 2) + "\n");
@@ -173,6 +193,7 @@ function parseChapter(file) {
     title,
     description: lead ? plain(lead[1]) : undefined,
     minutes: readingTime(body),
+    updated: gitDate(source),
     body: rewriteLinks(body, "guide", source),
     raw: body,
   };
@@ -208,6 +229,7 @@ function writeGuide() {
           description: chapter.description,
           eyebrow: `Chapter ${chapter.number} · ${part.name}`,
           readingTime: chapter.minutes,
+          updated: chapter.updated,
         }) + chapter.body,
       );
     }
@@ -251,6 +273,7 @@ function writeGuide() {
       description: tagline ? plain(tagline[1]) : undefined,
       eyebrow: readmeTitle[1].trim(),
       readingTime: introMinutes,
+      updated: gitDate("README.md"),
     }) + intro,
   );
 
@@ -278,6 +301,7 @@ function writeGuide() {
       shortTitle: "Overview",
       description: tagline ? plain(tagline[1]) : undefined,
       eyebrow: `${chapters.length} chapters · about ${Math.round(total / 60)} hours`,
+      updated: gitDate("guide", "README.md"),
     }) +
       `## Where do we start?\n\n<PathPicker />\n\n<Cards num={2}>\n${card("Introduction", `Where to start, and the changes that matter most. ${introMinutes} min.`, "/guide/00-introduction")}\n${card("Cheat sheet", "The whole guide on one page.", "/cheatsheet")}\n</Cards>\n\n` +
       sections.join("\n\n") +
@@ -362,7 +386,8 @@ function measuredBudget(chapters) {
   };
 }
 
-function writeReference() {
+function writeReference(chapters) {
+  const chapterDate = (test) => chapters.find(test)?.updated;
   const cheatsheet = parseChapter("cheatsheet.md");
   write(
     "(reference)/cheatsheet.md",
@@ -371,6 +396,7 @@ function writeReference() {
       description: cheatsheet.description,
       eyebrow: "Core reference",
       readingTime: cheatsheet.minutes,
+      updated: cheatsheet.updated,
     }) + cheatsheet.body,
   );
   write(
@@ -381,6 +407,7 @@ function writeReference() {
       description:
         "What the fixed prefix costs on every call, from the numbers measured in chapter 1.",
       eyebrow: "Core reference",
+      updated: chapterDate((c) => c.number === "01"),
     }) +
       "<TokenBudgetCalculator />\n\nThe measurements and how to reproduce them are in [How Hermes Works](/guide/01-how-hermes-works#whats-in-every-request). The levers are in [Cost & Speed](/guide/05-token-budget).\n",
   );
@@ -391,6 +418,7 @@ function writeReference() {
       description:
         "Find your symptom and copy the fix. Every entry comes from the troubleshooting chapter and links its source.",
       eyebrow: "Core reference",
+      updated: chapterDate((c) => /troubleshooting/i.test(c.slug)),
     }) +
       "<FixFinder />\n\nBefore changing anything, climb [the diagnostic ladder](/guide/15-troubleshooting#the-diagnostic-ladder). The full chapter, with the session database recovery steps, is [Troubleshooting](/guide/15-troubleshooting).\n",
   );
@@ -534,6 +562,7 @@ function writeTemplates(chapters) {
         shortTitle: name,
         description,
         eyebrow: "Config template",
+        updated: gitDate(`templates/config/${file}`),
       }) + `${intro}\n\n\`\`\`\`yaml\n${yaml.trimEnd()}\n\`\`\`\`\n`,
     );
     templates.push({
@@ -553,6 +582,7 @@ function writeTemplates(chapters) {
       shortTitle: "Overview",
       description: "Drop-in config.yaml files from the guide.",
       eyebrow: "Templates",
+      updated: gitDate("templates"),
     }) + "<TemplateViewer />\n",
   );
   meta("templates/meta.json", {
@@ -585,6 +615,7 @@ function writeSkills() {
         title: field("name") ?? name,
         description: field("description")?.replace(/^["']|["']$/g, ""),
         eyebrow: "Skill",
+        updated: gitDate(`skills/${name}`),
       }) +
         `[Source on GitHub](${REPO_URL}/tree/main/skills/${name})\n\n` +
         rewriteLinks(body, `skills/${name}`, source),
@@ -596,7 +627,12 @@ function writeSkills() {
   index = index.replace(title[0], "");
   write(
     "skills/index.md",
-    frontmatter({ title: title[1].trim(), shortTitle: "Overview", eyebrow: "Skills" }) +
+    frontmatter({
+      title: title[1].trim(),
+      shortTitle: "Overview",
+      eyebrow: "Skills",
+      updated: gitDate("skills"),
+    }) +
       rewriteLinks(index, "skills", "skills/README.md"),
   );
   meta("skills/meta.json", { title: "Skills", pages: ["index", ...names] });
@@ -616,7 +652,7 @@ function copyDir(from, to) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 const { chapters, data } = writeGuide();
-writeReference();
+writeReference(chapters);
 data.templates = writeTemplates(chapters);
 data.skills = writeSkills();
 data.fixes = buildFixes(chapters);

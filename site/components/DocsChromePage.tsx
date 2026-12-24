@@ -35,7 +35,7 @@ export async function DocsChromePage({ page }: { page: LoadedPage }) {
   return (
     <DocsPage
       toc={toc}
-      lastUpdate={getIsoDate(data.lastModified)}
+      lastUpdate={getIsoDate(data.updated ?? data.lastModified)}
       breadcrumb={{ component: <DocsBreadcrumb /> }}
     >
       <DocBodyChrome>

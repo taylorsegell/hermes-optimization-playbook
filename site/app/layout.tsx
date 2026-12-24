@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 import { AppRootProvider } from "@/components/AppRootProvider";
 import { KeyboardNav, type NavPage } from "@/components/KeyboardNav";
 import { source } from "@/lib/source";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "../style.css";
 import "../src/overrides.css";
 
@@ -34,10 +34,10 @@ const headingFont = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_NAME, template: `%s - ${SITE_NAME}` },
+  title: { default: SITE_TITLE, template: `%s - ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
-  openGraph: { type: "website", siteName: SITE_NAME },
-  twitter: { card: "summary_large_image" },
+  openGraph: { type: "website", siteName: SITE_NAME, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
 export default function RootLayout({
