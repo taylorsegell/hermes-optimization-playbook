@@ -300,7 +300,7 @@ export function TokenBudgetCalculator() {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex min-h-6 items-center self-start text-xs text-text-tertiary underline underline-offset-4 hover:text-text-primary"
+            className="inline-flex min-h-6 pointer-coarse:min-h-11 items-center self-start text-xs text-text-tertiary underline underline-offset-4 hover:text-text-primary"
           >
             Reset to the starting example
           </button>

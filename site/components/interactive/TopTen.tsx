@@ -229,12 +229,12 @@ export function TopTen() {
               <p className="max-w-[60ch] text-pretty text-text-secondary">
                 <InlineMarkdown text={change.body} />
               </p>
-              <p className="flex flex-wrap gap-x-4 font-mono text-xs">
+              <p className="flex flex-wrap gap-x-4 font-mono text-xs pointer-coarse:-my-2">
                 {change.refs.map((ref) => (
                   <Link
                     key={ref.href}
                     href={ref.href}
-                    className="inline-flex min-h-6 scroll-mt-32 items-center text-text-tertiary underline underline-offset-2 hover:text-text-primary"
+                    className="inline-flex min-h-6 pointer-coarse:min-h-11 scroll-mt-32 items-center text-text-tertiary underline underline-offset-2 hover:text-text-primary"
                   >
                     {ref.label} · {chapterForHref(ref.href)?.title.split(":")[0] ?? "Chapter"}
                   </Link>

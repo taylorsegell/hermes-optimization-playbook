@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { Panel, tabListClass, tabTriggerClass } from "./Panel";
 
 const actionClass =
-  "inline-flex items-center gap-1.5 rounded-sm border border-[var(--line-control)] bg-[var(--surface-table)] px-2.5 py-1 text-xs text-text-secondary transition-colors hover:text-text-primary";
+  "inline-flex items-center gap-1.5 rounded-sm border border-[var(--line-control)] bg-[var(--surface-table)] px-2.5 py-1 pointer-coarse:min-h-11 pointer-coarse:px-3.5 pointer-coarse:text-sm text-xs text-text-secondary transition-colors hover:text-text-primary";
 
 /** Splits a YAML line into its code and its comment, ignoring `#` in quotes. */
 function splitComment(line: string): [string, string] {
@@ -52,7 +52,7 @@ export function TemplateViewer() {
   return (
     <Panel>
       <Tabs.Root defaultValue={templates[0].name}>
-        <Tabs.List aria-label="Config template" className={tabListClass}>
+        <Tabs.List aria-label="Config template" className={cn(tabListClass, "panel-tabs-grid")}>
           {templates.map((template) => (
             <Tabs.Trigger
               key={template.name}

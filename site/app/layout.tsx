@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
 import { AppRootProvider } from "@/components/AppRootProvider";
@@ -40,6 +40,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
+export const viewport: Viewport = {
+  colorScheme: "dark light",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -48,7 +52,9 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${interVariable.variable} ${geistMono.variable} ${headingFont.variable}`}
+      // Dark until the theme script says otherwise, so a page without
+      // JavaScript still gets the default look.
+      className={`dark ${interVariable.variable} ${geistMono.variable} ${headingFont.variable}`}
     >
       <body className="font-sans antialiased">
         <AppRootProvider i18n={{ locale: "en" }}>

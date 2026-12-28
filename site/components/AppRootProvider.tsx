@@ -30,6 +30,9 @@ export function AppRootProvider({
     <RootProvider
       {...props}
       theme={{
+        // Dark is the site's default look; the header switch still offers light.
+        defaultTheme: "dark",
+        enableSystem: false,
         ...theme,
         // Fumadocs 16.13+ binds D to theme toggle. Disable it so typing or
         // accidental keypresses on docs/marketing pages don't flip the theme.

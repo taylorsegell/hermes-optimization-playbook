@@ -128,8 +128,9 @@ export function DocsBreadcrumb() {
 
   if (items.length === 0) return null;
 
+  // Phones: the chapter bar under the nav already says where you are.
   return (
-    <div className="flex items-center gap-1.5 text-sm text-fd-muted-foreground">
+    <div className="flex items-center gap-1.5 text-sm text-fd-muted-foreground max-md:hidden">
       {items.map((item, i) => {
         const className = cn(
           "truncate",
